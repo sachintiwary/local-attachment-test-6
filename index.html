@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Total Sales</title>
+</head>
+<body>
+<h1>Total Sales</h1>
+<div id="total"></div>
+<script>
+const csvData = `Product,Sales
+Apple,150
+Banana,50
+Cherry,200`;
+
+function parseCSV(csv) {
+  const lines = csv.trim().split("\n");
+  const headers = lines[0].split(",");
+  const salesIndex = headers.indexOf("Sales");
+  let total = 0;
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(",");
+    const saleValue = parseFloat(cols[salesIndex]);
+    if (!isNaN(saleValue)) {
+      total += saleValue;
+    }
+  }
+  return total;
+}
+
+const totalSales = parseCSV(csvData);
+document.getElementById('total').textContent = totalSales;
+</script>
+</body>
+</html>
